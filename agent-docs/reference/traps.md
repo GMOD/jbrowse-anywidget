@@ -94,6 +94,12 @@ a real wiggle with a value axis — only when a column is literally named `score
 is track config merged on top; `displays=[{"type": "LinearMarkDisplay", ...}]`
 is how a column becomes a plot with an axis, and notebooks 06, 07 and 09 use it.
 
+**A notebook that executes green can still draw an error.** A failure in
+JBrowse's render reaches neither the kernel nor `run_examples.py`; only the
+screenshot shows it. Notebook 14 ran green twice while its figure showed a red
+banner: a `jexl:` color on a `score` column, whose `QuantitativeTrack` display
+had no per-feature color callback (2026-08-27). Look at the PNG.
+
 **The bundle is what draws the grammar.** The mark display's threshold scales,
 reference rules and axis titles landed in the monorepo on 2026-09-20/21; a
 bundle built before that renders the same config with a viridis ramp, no rules

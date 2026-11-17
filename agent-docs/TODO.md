@@ -15,8 +15,4 @@ remove a row here when you add or remove an entry.
 Commitment, not size, separates an item here from a proposal in
 [ideas/](ideas/).
 
-## Ready to take
-
-| Item                                                    | Area     | First move                                                                                 |
-| ------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------ |
-| [Finish notebook 14](todo/finish-notebook-14-figure.md) | examples | Run `run_examples.py 14 --no-render`, then `screenshot_examples.mjs`, and look at the PNG. |
+Nothing is committed.
