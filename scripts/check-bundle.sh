@@ -24,5 +24,5 @@ for f in jbrowse_anywidget/static/index.js jbrowse_anywidget/static/app.js; do
 done
 [ "$fail" = 0 ]
 
-# esbuild does not typecheck, so a missing import builds and fails at runtime
+# the vite build does not typecheck, so a missing import builds and fails at runtime
 pnpm typecheck

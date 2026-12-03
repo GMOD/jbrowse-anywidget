@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 // Two independent single-file ESM bundles, each loaded by an anywidget via
 // _esm: the default `index.js` (lean linear-genome-view) and, when JB_TARGET=app,
 // `app.js` (the full multi-view app for synteny/dotplot/etc). They are built by
-// separate `vite build` invocations (see package.json) because inlineDynamicImports
+// separate `vite build` invocations (see package.json) because codeSplitting: false
 // — which keeps each to one runtime-resolvable file — forbids multiple entries in
 // one build.
 const isApp = process.env.JB_TARGET === 'app'
@@ -28,13 +28,13 @@ export default defineConfig({
   // root-absolute `/assets/...` path, wrong for a notebook for its own reason.)
   //
   // `iife` because lib mode leaves an `es` worker unminified (3 MB per bundle).
-  // inlineDynamicImports is the other half, and the one that builds green:
+  // codeSplitting: false is the other half, and the one that builds green:
   // without it Vite inlines a worker that still does `import('./chunk')`,
   // resolved against the blob it was started from, and the failure is a 404 at
   // the first BAM read rather than anything the build says.
   worker: {
     format: 'iife',
-    rollupOptions: { output: { inlineDynamicImports: true } },
+    rolldownOptions: { output: { codeSplitting: false } },
   },
   resolve: {
     // One React and one MobX in the bundle, or hooks and observers break
@@ -50,9 +50,9 @@ export default defineConfig({
       formats: ['es'],
       fileName: () => (isApp ? 'app.js' : 'index.js'),
     },
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        inlineDynamicImports: true,
+        codeSplitting: false,
       },
     },
   },

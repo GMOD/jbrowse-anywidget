@@ -15,9 +15,9 @@ on a "process is not defined" — check the guard first. If you add an assertion
 for this, note that `grep 'Buffer\.'` matches `ArrayBuffer.isView` and
 `dataBuffer.destroy`; use `grep -E '(^|[^A-Za-z0-9_$])Buffer\.'`.
 
-**esbuild does not typecheck.** `pnpm build` succeeding proves nothing about
-types — a missing import ships happily and fails at runtime. That happened this
-session (`getSessionSnapshot` unimported in `src/app.ts`, caught only once
+**The vite build does not typecheck.** `pnpm build` succeeding proves nothing
+about types — a missing import ships happily and fails at runtime. That happened
+this session (`getSessionSnapshot` unimported in `src/app.ts`, caught only once
 `pnpm typecheck` was repaired). Run `pnpm typecheck`; it works now.
 
 **`assemblyNames` is the view's job, not Python's.** The view stamps its own

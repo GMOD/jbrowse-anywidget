@@ -19,7 +19,7 @@ breaks at runtime if you change it:
   static files are not. Both roads are closed; inlining is the only one left.
 
 - **The worker must not code-split.**
-  `worker.rollupOptions.output.inlineDynamicImports` is what forces that.
+  `worker.rolldownOptions.output.codeSplitting: false` is what forces that.
   Without it Vite emits a self-contained-looking inline worker that still does
   `import('./BamAdapter-<hash>.js')` — resolved against the blob URL it was
   started from, so it 404s at the first BAM read while the build reports

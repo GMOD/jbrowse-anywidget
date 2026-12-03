@@ -37,13 +37,13 @@ jobs:
     # minutes this takes when it is behaving.
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: jbrowse-anywidget
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
-          version: 11
-      - uses: actions/setup-node@v4
+          version: 12
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
 
@@ -55,7 +55,7 @@ jobs:
       - run: pnpm build
         working-directory: jbrowse-anywidget
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
       # `scripts` is the extra on top of dev: nbclient to run the notebooks, and
@@ -88,7 +88,7 @@ jobs:
       # code change, so committing them would be pure churn.
       - name: upload the images
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: images
           path: jbrowse-anywidget/images/*.png
