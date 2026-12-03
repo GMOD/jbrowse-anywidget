@@ -232,7 +232,10 @@ save(
             '                            {"type": "bin", "step": "auto"},\n'
             '                            {"type": "aggregate", "ops": [{"op": "count"}]},\n'
             "                        ],\n"
-            '                        "encoding": {"y": "count", "color": "#00695c"},\n'
+            '                        "encoding": {\n'
+            '                            "y": "count",\n'
+            '                            "color": {"value": "#00695c"},\n'
+            "                        },\n"
             '                        "minBpPerPx": 200,\n'
             "                    },\n"
             "                ],\n"
