@@ -4,13 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  # The bundle links against jbrowse-components `main`, which moves
-  # independently of this repo, and the built bundle is committed so nothing
-  # else ever rebuilds it. A break here is normally caused by a commit *there*,
-  # which fires no event here — so the nightly run is the one that finds it. A
-  # mobx major went undetected this way for two weeks.
-  schedule:
-    - cron: '0 6 * * *'
   workflow_dispatch:
 
 jobs:
@@ -39,38 +32,17 @@ jobs:
       - run: ruff check
       - run: ruff format --check
 
-  prettier:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      # npx rather than `pnpm install`, which can't resolve the link: dependency
-      # on the sibling jbrowse-components checkout that isn't present here
-      - run: npx prettier@3 --check .
-
-  # The job that needs the real dependency tree: the
-  # `link:` deps resolve to a sibling jbrowse-components checkout, so CI checks
-  # it out alongside and installs there first (the linked packages resolve
-  # react/mobx from that tree, and `resolve.dedupe` makes this repo's copies of
-  # those win — which is why the versions here have to track the monorepo's).
+  # the bundle built from the pinned @jbrowse releases, its assertions, the
+  # typecheck, and prettier from the same install
   bundle:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: jbrowse-anywidget
-      - uses: actions/checkout@v4
-        with:
-          repository: GMOD/jbrowse-components
-          path: jbrowse-components
       - uses: pnpm/action-setup@v4
         with:
           version: 11
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: pnpm install --frozen-lockfile=false
-        working-directory: jbrowse-components
-      # the build, the polyfill assertions and the typecheck, in the one
-      # script jbrowse-components' downstream canary also runs
-      - run: scripts/check-against-jbrowse.sh
-        working-directory: jbrowse-anywidget
+      - run: scripts/check-bundle.sh
+      - run: pnpm format:check

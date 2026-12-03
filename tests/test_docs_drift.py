@@ -6,8 +6,9 @@ keyword a helper no longer takes, an option the JBrowse product does not have,
 and a view nesting its settings under `init` each fail here instead of in a
 reader's notebook.
 
-A widget's keywords are the product's option interface, read from the linked
-jbrowse-components TypeScript; without that checkout the option half is skipped.
+A widget's keywords are the product's option interface, read from the installed
+@jbrowse packages' type declarations; before `pnpm install` the option half is
+skipped.
 """
 
 import ast
@@ -24,10 +25,10 @@ import jbrowse_anywidget as jb
 REPO = Path(__file__).resolve().parent.parent
 PRODUCTS = {
     "LinearGenomeView": (
-        "react-linear-genome-view2/src/createLinearGenomeView.ts",
+        "react-linear-genome-view2/esm/createLinearGenomeView.d.ts",
         ("LinearGenomeViewState", "CreateLinearGenomeViewOptions"),
     ),
-    "JBrowseApp": ("react-app2/src/JBrowse/JBrowse.tsx", ("JBrowseProps",)),
+    "JBrowseApp": ("react-app2/esm/JBrowse/JBrowse.d.ts", ("JBrowseProps",)),
 }
 
 
@@ -39,7 +40,7 @@ def _option_keys(relative, interfaces):
     keys = set()
     for name in interfaces:
         body = re.search(rf"export interface {name}\b[^{{]*{{(.*?)\n}}", source, re.S)
-        keys |= set(re.findall(r"(?m)^  (\w+)\??:", body[1]))
+        keys |= set(re.findall(r"(?m)^    (\w+)\??:", body[1]))
     return keys
 
 
@@ -126,7 +127,9 @@ def _drift(source):
 SNIPPETS = list(_snippets())
 
 
-@pytest.mark.skipif(not all(OPTIONS.values()), reason="no linked jbrowse-components")
+@pytest.mark.skipif(
+    not all(OPTIONS.values()), reason="the @jbrowse packages are not installed"
+)
 def test_option_interfaces_are_read():
     assert {"assembly", "tracks", "location", "session"} <= OPTIONS["LinearGenomeView"]
     assert {"assemblies", "tracks", "views", "session"} <= OPTIONS["JBrowseApp"]

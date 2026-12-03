@@ -1,5 +1,5 @@
 // What screenshot_examples.mjs and verify_bundle_runtime.mjs both need:
-// @jbrowse/capture out of the sibling jbrowse-components checkout, a static server over this
+// @jbrowse/capture's readiness wait and Chrome launch, a static server over this
 // repo, and a browser that renders WebGL with no GPU. Shared because the two
 // copies of it had already drifted — one launched a second identical browser for
 // specs whose `headed` field was absent rather than false.
@@ -8,19 +8,9 @@ import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, join } from 'node:path'
 
-// The sibling jbrowse-components checkout (override with
-// PUPPETEER_FROM=/path/to/its/package.json), whose @jbrowse/capture source this
-// imports directly: the readiness wait, and a launch that finds a system
-// Chrome before puppeteer's own download.
-const MONOREPO =
-  process.env.PUPPETEER_FROM ??
-  new URL('../../jbrowse-components/package.json', import.meta.url).pathname
+import { launchBrowser } from '@jbrowse/capture'
 
-const capture = await import(
-  new URL('products/jbrowse-capture/src/index.ts', `file://${MONOREPO}`).href
-)
-
-export const { waitForJBrowseReady } = capture
+export { waitForJBrowseReady } from '@jbrowse/capture'
 
 /**
  * Browser-side source both harness pages start with: load a built bundle the
@@ -101,7 +91,7 @@ const SWIFTSHADER_ARGS = [
 ]
 
 export function launch(headed = false) {
-  return capture.launchBrowser({
+  return launchBrowser({
     headless: !headed,
     args: headed ? [] : SWIFTSHADER_ARGS,
   })

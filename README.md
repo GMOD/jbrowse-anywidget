@@ -161,14 +161,11 @@ control or a pan in the view drives Python to **recompute and repaint**, live.
 
 ## Develop
 
-The JS bundle links the GPU-rendered `@jbrowse/react-linear-genome-view2` (v4)
-directly from a sibling `jbrowse-components` checkout so it tracks the latest
-work — see the `link:` dependency in `package.json`. Clone that repo next to
-this one:
+The JS bundle is built from the `@jbrowse/react-linear-genome-view2` and
+`@jbrowse/react-app2` releases `package.json` pins:
 
 ```bash
-git clone https://github.com/GMOD/jbrowse-components ../jbrowse-components
-pnpm install        # resolves the link: dependency to ../jbrowse-components
+pnpm install
 pnpm build          # writes static/index.js (lgv) and static/app.js (full app)
 pip install -e ".[dev]"
 ```
@@ -176,10 +173,10 @@ pip install -e ".[dev]"
 `pnpm dev` rebuilds the bundle on change, and `pnpm typecheck` runs tsc. Then
 open a notebook from `examples/`. `pytest` covers the DataFrame and local-file
 paths, the Python <-> JS trait contract, and every README and notebook snippet
-against the linked products' option interfaces; neither it nor the bundle build
-needs network. `ruff check` and `ruff format` lint the Python, `pnpm format`
-runs prettier over everything else (all three run in CI); the generated
-notebooks and the built bundle are excluded from both.
+against the installed products' option interfaces; neither it nor the bundle
+build needs network. `ruff check` and `ruff format` lint the Python,
+`pnpm format` runs prettier over everything else (all three run in CI); the
+generated notebooks and the built bundle are excluded from both.
 
 The notebooks and the figures need the extra script dependencies
 (`pip install -e ".[dev,scripts]"`), which are what the notebooks themselves
@@ -198,8 +195,7 @@ change. It is also the only check that they run at all: `pytest` never opens
 one, so a cell that raises is invisible until a reader hits it in Colab.
 Rendering the figures is the slow half, at roughly half a minute each.
 
-Both need puppeteer, which resolves from the sibling `jbrowse-components`
-checkout.
+Both need the Chrome that `pnpm install` downloads with puppeteer.
 
 ## API
 

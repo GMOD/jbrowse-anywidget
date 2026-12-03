@@ -1,21 +1,11 @@
 # Traps
 
-**CI builds against upstream `main`; you build against your checkout.** The
-`link:` deps point at a sibling `jbrowse-components` working tree, and `tsc`
-follows them into its _source_ — so `pnpm build` and `pnpm typecheck` passing
-here says nothing about CI, which clones `GMOD/jbrowse-components` main instead.
-Anything you just added to the monorepo has to be pushed before this repo's jobs
-can go green, and the failure names the missing export rather than the cause.
-This is not hypothetical: `localFiles`, `addLocalFiles`, `getSessionSnapshot`,
-`setSession` and `CreateAppOptions.session` sat unpushed behind ~370 monorepo
-commits while `bundle` and `typecheck` were red for them. Check
-`git log origin/main..HEAD` in the monorepo before concluding a job is broken.
-
-**`resolve.dedupe` makes this repo's version win.** `mobx` is deduped against
-the linked monorepo checkout, so the version in `package.json` is not a local
-preference — it must track the monorepo's. A monorepo bump breaks `pnpm build`
-here and nothing else notices. This is exactly how mobx 6-vs-7 sat broken for
-two weeks (`"compareStructural" is not exported`).
+**Bump the `@jbrowse` pins together, and mobx with them.** `package.json` pins
+`@jbrowse/react-app2`, `@jbrowse/react-linear-genome-view2` and
+`@jbrowse/capture` to one exact beta. Raise `mobx` to the range that beta's
+`@jbrowse/core` asks for: left lower, pnpm installs a second mobx, and two
+`@jbrowse/mobx-state-tree` copies whose model types do not assign to each other
+fail `tsc`. Then `scripts/check-bundle.sh` and commit the rebuilt bundles.
 
 **No Node polyfills, on purpose.** The bundle has no `Buffer` and every
 `process` read is behind a `typeof process` guard, so
@@ -43,8 +33,8 @@ _and_ a bigWig and hands both over with `add_local_file`; the bigWig is the
 strong one, since it can only render if the blob is genuinely random-access —
 and by product-core's `localFiles.test.ts`. The `render` workflow is what runs
 that in CI, nightly and by `workflow_dispatch` on demand. It is deliberately not
-on push/PR: it needs real network and links against jbrowse-components `main`,
-so it fails for reasons unrelated to the commit that triggered it.
+on push/PR: it needs real network, so it fails for reasons unrelated to the
+commit that triggered it.
 
 **Figures come from running the notebooks.** `python scripts/run_examples.py`
 executes every `examples/*.ipynb` in a real kernel, in a scratch cwd, then runs

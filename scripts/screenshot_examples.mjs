@@ -4,8 +4,6 @@
 // (from run_examples.py); writes images/<name>.png.
 //
 // Run:  node scripts/screenshot_examples.mjs [name ...]
-// @jbrowse/capture resolves from the sibling jbrowse-components checkout;
-// override with PUPPETEER_FROM=/path/to/pkg-dir.
 import { mkdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
