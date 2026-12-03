@@ -107,8 +107,8 @@ page.on('pageerror', e => {
 const trackSelector = id => `[data-testid$="-${id}"]`
 // A track whose fetch failed still mounts its container and paints its error
 // in place, so an open track proves nothing about data. These wait on what only
-// fetched data produces: a fixture peak's label, or a display phase of `ready`,
-// which `error` replaces.
+// fetched data produces: a display phase of `ready`, which `error` replaces,
+// and for the peaks a drawn display too.
 const settle = (selector, id) =>
   page
     .waitForSelector(`${trackSelector(id)} ${selector}`, { timeout: 60000 })
@@ -122,7 +122,8 @@ const settle = (selector, id) =>
             `phase ${el.querySelector('[data-display-phase]')?.dataset.displayPhase ?? 'unset'}`,
         ),
     )
-const peaksDrawn = id => settle('[data-testid^="feature-name-peak"]', id)
+const peaksDrawn = id =>
+  settle('[data-display-phase="ready"][data-display-drawn="true"]', id)
 const displayReady = id => settle('[data-display-phase="ready"]', id)
 
 const shownTracks = () =>

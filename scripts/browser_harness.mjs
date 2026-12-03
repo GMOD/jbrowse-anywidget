@@ -62,7 +62,20 @@ export async function serveRepo(harness) {
         'content-type',
         TYPES[extname(url.pathname)] ?? 'application/octet-stream',
       )
-      res.end(body)
+      res.setHeader('accept-ranges', 'bytes')
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '')
+      if (range) {
+        const start = Number(range[1])
+        const end = Math.min(
+          range[2] ? Number(range[2]) : body.length - 1,
+          body.length - 1,
+        )
+        res.statusCode = 206
+        res.setHeader('content-range', `bytes ${start}-${end}/${body.length}`)
+        res.end(body.subarray(start, end + 1))
+      } else {
+        res.end(body)
+      }
     } catch {
       res.statusCode = 404
       res.end('not found')

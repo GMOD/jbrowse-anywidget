@@ -175,7 +175,7 @@ def features_track(
                     "mark": "point",
                     "encoding": {
                         "y": "log2fc",
-                        "color": {"field": "sig", "scale": "categorical"},
+                        "color": {"field": "sig", "scale": {"type": "ordinal"}},
                     },
                 }],
             }],

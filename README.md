@@ -325,15 +325,18 @@ features_track(
     name="differential expression",
     displays=[{
         "type": "LinearMarkDisplay",
-        "scales": {"y": {"title": "log2 fold-change", "rules": [1, -1]}},
+        "encoding": {"y": {"axis": {"title": "log2 fold-change"}, "rules": [1, -1]}},
         "marks": [{
             "mark": "point",
             "encoding": {
                 "y": "log2fc",
                 "color": {
-                    "field": "sig", "scale": "categorical",
-                    "domain": ["up", "down", "ns"],
-                    "range": ["#c62828", "#1565c0", "#cfcfcf"],
+                    "field": "sig",
+                    "scale": {
+                        "type": "ordinal",
+                        "domain": ["up", "down", "ns"],
+                        "range": ["#c62828", "#1565c0", "#cfcfcf"],
+                    },
                 },
             },
         }],

@@ -71,15 +71,18 @@ def save(name, cells):
 DEPTH = (
     "DEPTH = {\n"
     '    "type": "LinearMarkDisplay",\n'
-    '    "scales": {"y": {"title": "depth"}},\n'
+    '    "encoding": {"y": {"axis": {"title": "depth"}}},\n'
     '    "marks": [{\n'
     '        "mark": "bar",\n'
     '        "encoding": {\n'
     '            "y": "depth",\n'
     '            "color": {\n'
-    '                "field": "depth", "scale": "threshold",\n'
-    '                "domain": [10, 40],\n'
-    '                "range": ["#cfcfcf", "#f9a825", "#c62828"],\n'
+    '                "field": "depth",\n'
+    '                "scale": {\n'
+    '                    "type": "threshold",\n'
+    '                    "domain": [10, 40],\n'
+    '                    "range": ["#cfcfcf", "#f9a825", "#c62828"],\n'
+    "                },\n"
     "            },\n"
     "        },\n"
     "    }],\n"
@@ -215,7 +218,11 @@ save(
             '                        "mark": "bar",\n'
             '                        "encoding": {\n'
             '                            "y": "perGc",\n'
-            '                            "color": {"field": "obsExp", "scale": "linear", "title": "obs/exp CpG"},\n'
+            '                            "color": {\n'
+            '                                "field": "obsExp",\n'
+            '                                "scale": {"type": "linear"},\n'
+            '                                "legend": {"title": "obs/exp CpG"},\n'
+            "                            },\n"
             "                        },\n"
             '                        "maxBpPerPx": 200,\n'
             "                    },\n"
@@ -537,15 +544,18 @@ save(
             '            name="Fst (African vs cosmopolitan)",\n'
             "            displays=[{\n"
             '                "type": "LinearMarkDisplay",\n'
-            '                "scales": {"y": {"title": "Fst", "rules": [0.25]}},\n'
+            '                "encoding": {"y": {"axis": {"title": "Fst"}, "rules": [0.25]}},\n'
             '                "marks": [{\n'
             '                    "mark": "bar",\n'
             '                    "encoding": {\n'
             '                        "y": "fst",\n'
             '                        "color": {\n'
-            '                            "field": "fst", "scale": "threshold",\n'
-            '                            "domain": [0.12, 0.25],\n'
-            '                            "range": ["#90a4ae", "#f9a825", "#d84315"],\n'
+            '                            "field": "fst",\n'
+            '                            "scale": {\n'
+            '                                "type": "threshold",\n'
+            '                                "domain": [0.12, 0.25],\n'
+            '                                "range": ["#90a4ae", "#f9a825", "#d84315"],\n'
+            "                            },\n"
             "                        },\n"
             "                    },\n"
             "                }],\n"
@@ -655,15 +665,18 @@ save(
             "            displays=[{\n"
             '                "type": "LinearMarkDisplay",\n'
             '                "height": 200,\n'
-            '                "scales": {"y": {"title": "log2 fold-change", "rules": [1, -1]}},\n'
+            '                "encoding": {"y": {"axis": {"title": "log2 fold-change"}, "rules": [1, -1]}},\n'
             '                "marks": [{\n'
             '                    "mark": "point",\n'
             '                    "encoding": {\n'
             '                        "y": "log2fc",\n'
             '                        "color": {\n'
-            '                            "field": "sig", "scale": "categorical",\n'
-            '                            "domain": ["up", "down", "ns"],\n'
-            '                            "range": ["#c62828", "#1565c0", "#cfcfcf"],\n'
+            '                            "field": "sig",\n'
+            '                            "scale": {\n'
+            '                                "type": "ordinal",\n'
+            '                                "domain": ["up", "down", "ns"],\n'
+            '                                "range": ["#c62828", "#1565c0", "#cfcfcf"],\n'
+            "                            },\n"
             "                        },\n"
             "                    },\n"
             "                }],\n"
@@ -825,15 +838,18 @@ save(
             "PLOT = {\n"
             '    "type": "LinearMarkDisplay",\n'
             '    "height": 200,\n'
-            '    "scales": {"y": {"title": "log2 fold-change", "rules": [1, -1]}},\n'
+            '    "encoding": {"y": {"axis": {"title": "log2 fold-change"}, "rules": [1, -1]}},\n'
             '    "marks": [{\n'
             '        "mark": "point",\n'
             '        "encoding": {\n'
             '            "y": "log2fc",\n'
             '            "color": {\n'
-            '                "field": "sig", "scale": "categorical",\n'
-            '                "domain": ["up", "down", "ns"],\n'
-            '                "range": ["#c62828", "#1565c0", "#cfcfcf"],\n'
+            '                "field": "sig",\n'
+            '                "scale": {\n'
+            '                    "type": "ordinal",\n'
+            '                    "domain": ["up", "down", "ns"],\n'
+            '                    "range": ["#c62828", "#1565c0", "#cfcfcf"],\n'
+            "                },\n"
             "            },\n"
             "        },\n"
             "    }],\n"
@@ -986,7 +1002,7 @@ save(
             "## Stack the four strains, one all-vs-all track between them\n\n"
             "Each genome is the flat `{name, uri}` shorthand — JBrowse derives the "
             "`.fai`/`.gzi` from the URL. The single "
-            "`AllVsAllPAFAdapter` track serves every pair from one PAF, so the "
+            "`MultiGenomePAFAdapter` track serves every pair from one PAF, so the "
             "three bands between the four rows are all the same trackId "
             '(`tracks=[["ecoli_ava"]] * 3`, one entry per adjacent pair). '
             "`drawCurves=False` draws straight ribbons; `minAlignmentLength` "
@@ -1003,7 +1019,7 @@ save(
             '    "name": "E. coli all-vs-all (minimap2 PAF)",\n'
             '    "assemblyNames": STRAINS,\n'
             '    "adapter": {\n'
-            '        "type": "AllVsAllPAFAdapter",\n'
+            '        "type": "MultiGenomePAFAdapter",\n'
             '        "assemblyNames": STRAINS,\n'
             '        "pafLocation": {"uri": f"{BASE}/all_vs_all.paf.gz"},\n'
             "    },\n"
