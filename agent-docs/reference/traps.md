@@ -7,12 +7,8 @@
 `@jbrowse/mobx-state-tree` copies whose model types do not assign to each other
 fail `tsc`. Then `scripts/check-bundle.sh` and commit the rebuilt bundles.
 
-**Branch `next-beta-paf-respell` lands with the first beta after
-5.0.0-beta.25.** It respells notebook 11 and the `12_dotplot` figure from
-`MultiGenomePAFAdapter` to `PAFAdapter`, which jbrowse-components merged after
-beta.25; on beta.25 it would break the widget. Rebase it onto that beta's bump
-and land the two together. A multi-genome PAF with only two assemblies listed
-also needs an identity `assemblyNameToPanSN`, or it reads by column.
+**A multi-genome PAF with only two assemblies listed needs an identity
+`assemblyNameToPanSN`**, or `PAFAdapter` reads it by column.
 
 **No Node polyfills, on purpose.** The bundle has no `Buffer` and every
 `process` read is behind a `typeof process` guard, so
