@@ -1004,8 +1004,10 @@ save(
         new_markdown_cell(
             "## Stack the four strains, one all-vs-all track between them\n\n"
             "Each genome is the flat `{name, uri}` shorthand — JBrowse derives the "
-            "`.fai`/`.gzi` from the URL. The single "
-            "`MultiGenomePAFAdapter` track serves every pair from one PAF, so the "
+            "`.fai`/`.gzi` from the URL. The single `PAFAdapter` track tells "
+            "the genomes apart by their PanSN name prefixes (`K12#1#chr`), as it "
+            "does whenever it lists three or more assemblies, and serves every "
+            "pair from one PAF, so the "
             "three bands between the four rows are all the same trackId "
             '(`tracks=[["ecoli_ava"]] * 3`, one entry per adjacent pair). '
             "`drawCurves=False` draws straight ribbons; `minAlignmentLength` "
@@ -1022,7 +1024,7 @@ save(
             '    "name": "E. coli all-vs-all (minimap2 PAF)",\n'
             '    "assemblyNames": STRAINS,\n'
             '    "adapter": {\n'
-            '        "type": "MultiGenomePAFAdapter",\n'
+            '        "type": "PAFAdapter",\n'
             '        "assemblyNames": STRAINS,\n'
             '        "pafLocation": {"uri": f"{BASE}/all_vs_all.paf.gz"},\n'
             "    },\n"

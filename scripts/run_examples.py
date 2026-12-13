@@ -136,7 +136,7 @@ NO_NOTEBOOK = {
                         "name": "E. coli all-vs-all (minimap2 PAF)",
                         "assemblyNames": STRAINS,
                         "adapter": {
-                            "type": "MultiGenomePAFAdapter",
+                            "type": "PAFAdapter",
                             "assemblyNames": STRAINS,
                             "pafLocation": {"uri": f"{ECOLI}/all_vs_all.paf.gz"},
                         },
